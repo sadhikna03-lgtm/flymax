@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Staff emails: only these accounts can add files, change levels or see the full list.
+    // To add staff later: ['sadhikna03@gmail.com', 'staff1@gmail.com']
+    function isStaff() {
+      return request.auth != null
+        && request.auth.token.email in ['sadhikna03@gmail.com'];
+    }
+
+    match /files/{code} {
+      // Customers can open one file at a time, only by its exact tracking ID.
+      allow get: if true;
+      // Only staff can list all files and add, change or delete them.
+      allow list, create, update, delete: if isStaff();
+    }
+  }
+}

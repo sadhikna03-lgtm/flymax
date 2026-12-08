@@ -351,7 +351,7 @@ footer a{color:#cfd7ea}
 <main id="v-track" class="page" hidden>
  <div class="phead"><div class="wrap"><a class="back" href="#home">← Back to home</a><h2>Track your document</h2><p>Enter the tracking ID from your FlyMax receipt or WhatsApp message.</p></div></div>
  <div class="band"><div class="trackbox">
-  <form class="tform" id="tform"><label for="tcode" class="sr" hidden>Tracking ID</label><input id="tcode" placeholder="e.g. FM-26-4821" autocomplete="off" required><button class="btn gold" type="submit">Check status</button></form>
+  <form class="tform" id="tform"><label for="tcode" class="sr" hidden>Tracking ID</label><input id="tcode" placeholder="e.g. FM-7K2Q9X" autocomplete="off" required><button class="btn gold" type="submit">Check status</button></form>
   <p class="hint">Lost your tracking ID? <a data-wa="Hello FlyMax, I need my document tracking ID. My name is " href="#contact">Ask us on WhatsApp</a>.</p>
   <div id="tout"></div>
  </div></div>
@@ -391,6 +391,9 @@ footer a{color:#cfd7ea}
 <footer><span>© <span id="yr"></span> FlyMax Tourism Services and Trading</span><span><a href="#services">Services</a> · <a href="#track">Track document</a> · <a href="#admin">Staff panel</a></span></footer>
 <div class="toast" id="toast" hidden></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 {
 /* ---- Shop details: replace with your real details ---- */
@@ -485,39 +488,66 @@ function route(){
 }
 addEventListener('hashchange',route);route();
 
-/* data */
-const C=window.claude;
-let dbp=null;const getDb=()=>dbp||(dbp=C&&C.use?C.use('db').catch(()=>null):Promise.resolve(null));
+/* data — Firebase */
+/* ==== PASTE YOUR FIREBASE SETTINGS HERE (Firebase console → Project settings → Your apps → Web app) ==== */
+const FIREBASE_CONFIG={
+ apiKey:'AIzaSyAWqJw-l87KcPBAm8pcii3lm30jtq7RTuc',
+ authDomain:'flymax-ebcee.firebaseapp.com',
+ projectId:'flymax-ebcee',
+ storageBucket:'flymax-ebcee.firebasestorage.app',
+ messagingSenderId:'81486223758',
+ appId:'1:81486223758:web:facfe991d66d506eb0acdf'
+};
+let fdb=null,fauth=null;
+try{if(window.firebase&&FIREBASE_CONFIG.projectId){firebase.initializeApp(FIREBASE_CONFIG);fdb=firebase.firestore();fauth=firebase.auth()}}catch(e){fdb=null;fauth=null}
 const norm=s=>s.trim().toUpperCase().replace(/\s+/g,'');
 const when=ms=>ms?new Date(ms).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'';
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const gen=()=>'FM-'+Array.from(crypto.getRandomValues(new Uint32Array(6)),n=>ABC[n%ABC.length]).join('');
 
 $('#tform').addEventListener('submit',async e=>{
  e.preventDefault();const out=$('#tout'),code=norm($('#tcode').value);
- if(!/^[A-Z0-9-]{3,30}$/.test(code)){out.innerHTML='<div class="msg">Please enter the tracking ID exactly as it appears on your receipt, for example FM-26-4821.</div>';return}
+ if(!/^[A-Z0-9-]{3,30}$/.test(code)){out.innerHTML='<div class="msg">Please enter the tracking ID exactly as it appears on your receipt, for example FM-7K2Q9X.</div>';return}
  out.innerHTML='<div class="msg">Looking up your file…</div>';
- const db=await getDb();
- if(!db){out.innerHTML=`<div class="msg">Online tracking isn't available on this device right now. Send your tracking ID on <a href="${wa('Hello FlyMax, please update me on my file '+code)}" target="_blank" rel="noopener">WhatsApp</a> and we'll reply with the status.</div>`;return}
+ const notFound=()=>out.innerHTML=`<div class="msg">We couldn't find <b>${esc(code)}</b>. Check the ID and try again, or <a href="${wa('Hello FlyMax, I could not find my file '+code)}" target="_blank" rel="noopener">ask us on WhatsApp</a>.</div>`;
+ if(!fdb){out.innerHTML=`<div class="msg">Online tracking isn't available right now. Send your tracking ID on <a href="${wa('Hello FlyMax, please update me on my file '+code)}" target="_blank" rel="noopener">WhatsApp</a> and we'll reply with the status.</div>`;return}
  try{
-  const s=await db.doc('files/'+code).get();
-  if(!s.exists){out.innerHTML=`<div class="msg">We couldn't find <b>${esc(code)}</b>. Check the ID and try again, or <a href="${wa('Hello FlyMax, I could not find my file '+code)}" target="_blank" rel="noopener">ask us on WhatsApp</a>.</div>`;return}
+  const s=await fdb.collection('files').doc(code).get();
+  if(!s.exists){notFound();return}
   const d=s.data(),st=Math.max(0,Math.min(4,+d.stage||0));
   out.innerHTML=`<div class="res"><div class="top2"><div><div class="code">${esc(d.code||code)}</div><div class="meta">${esc(d.name)} · ${esc(d.service)}</div></div><div class="meta">Last updated<br><b>${esc(when(d.updated))}</b></div></div>
   ${d.attention?'<div class="alert">Action needed from you — please contact our office or reply on WhatsApp.</div>':''}
   <ol class="stp">${STAGES.map((x,i)=>`<li class="${i<st?'done':i===st?'now':''}"><i>${i<st?'✓':i+1}</i><b>${x[0]}</b><span>${i===st?x[1]:i<st?'Completed':'Next'}</span></li>`).join('')}</ol>
   ${d.note?`<div class="note"><b>Message from FlyMax:</b> ${esc(d.note)}</div>`:''}</div>`;
- }catch(err){out.innerHTML='<div class="msg">We couldn\'t reach the tracking service. Please try again in a moment.</div>'}
+ }catch(err){if(err&&err.code==='permission-denied')notFound();else out.innerHTML='<div class="msg">We couldn\'t reach the tracking service. Please try again in a moment.</div>'}
 });
 
 /* admin */
-let started=false,rows=[],filter='';
-async function initAdmin(){
- if(started)return;started=true;
+let started=false,rows=[],filter='',unsub=null;
+function initAdmin(){
+ if(started)return;
  const adm=$('#adm');
- const user=C&&C.use?await C.use('user').catch(()=>null):null;
- const ok=user?await user.canEdit().catch(()=>false):false;
- const db=await getDb();
- if(!ok||!db){adm.innerHTML='<p class="empty">This area is for FlyMax staff only. If you are a client, please use <a href="#track">Track your document</a>.</p>';started=false;return}
- adm.innerHTML=`<form class="panel" id="addf"><h3>Add a client file</h3><div class="fgrid">
+ if(!fauth){adm.innerHTML='<p class="empty">The staff panel isn\'t set up yet. Add your Firebase settings to index.html (see README).</p>';return}
+ started=true;
+ fauth.onAuthStateChanged(u=>{if(unsub){unsub();unsub=null}rows=[];u?showPanel(u):showLogin()});
+}
+function showLogin(){
+ const adm=$('#adm');
+ adm.innerHTML=`<form class="panel" id="login" style="max-width:440px;margin:0 auto"><h3>Staff sign in</h3><div class="fgrid" style="grid-template-columns:1fr">
+  <label>Email<input id="le" type="email" required autocomplete="username"></label>
+  <label>Password<input id="lp" type="password" required autocomplete="current-password"></label>
+  <button class="btn gold" type="submit">Sign in</button><p id="lerr" class="hint" style="margin:0"></p></div></form>`;
+ $('#login').addEventListener('submit',async e=>{
+  e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('#lerr').textContent='';
+  try{await fauth.signInWithEmailAndPassword($('#le').value.trim(),$('#lp').value)}
+  catch(err){$('#lerr').textContent='Wrong email or password. Please try again.'}
+  finally{b.disabled=false}
+ });
+}
+function showPanel(u){
+ const adm=$('#adm');
+ adm.innerHTML=`<div class="tools"><span class="hint" style="margin:0">Signed in as <b id="who"></b></span><button class="sm" id="out">Sign out</button></div>
+  <form class="panel" id="addf"><h3>Add a client file</h3><div class="fgrid">
   <label>Client name<input id="fn" required maxlength="60" placeholder="e.g. Ahmed K."></label>
   <label>Service<select id="fs">${SERVICES.map(s=>`<option>${s[0]}</option>`).join('')}</select></label>
   <label>Starting level<select id="fl">${STAGES.map((s,i)=>`<option value="${i}">${i+1}. ${s[0]}</option>`).join('')}</select></label>
@@ -526,8 +556,9 @@ async function initAdmin(){
   <button class="btn gold" type="submit">Add file</button></div></form>
   <div class="tools"><h3 style="margin:0">Client files <span id="cnt" style="color:var(--mut);font-weight:600"></span></h3><input id="q" placeholder="Search name, ID or service" aria-label="Search files"></div>
   <div id="list"><p class="empty">Loading files…</p></div>`;
- const col=db.collection('files');
- const gen=()=>'FM-'+String(new Date().getFullYear()).slice(2)+'-'+Math.floor(1000+Math.random()*9000);
+ $('#who').textContent=u.email||'';
+ $('#out').onclick=()=>fauth.signOut();
+ const col=fdb.collection('files');
  $('#addf').addEventListener('submit',async e=>{
   e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
   try{
@@ -537,21 +568,20 @@ async function initAdmin(){
    const now=Date.now();
    await col.doc(code).set({code,name:$('#fn').value.trim(),service:$('#fs').value,stage:+$('#fl').value,attention:false,note:$('#fnote').value.trim(),created:now,updated:now});
    e.target.reset();toast('File '+code+' added');
-  }catch(err){toast(err&&err.code==='quota_exceeded'?'Storage is full — delete old files first':'Could not save. Try again.')}
+  }catch(err){toast(err&&err.code==='permission-denied'?'This account is not allowed to add files':'Could not save. Try again.')}
   finally{b.disabled=false}
  });
  $('#q').addEventListener('input',e=>{filter=e.target.value.toLowerCase();render()});
- const timer=setTimeout(()=>{if(!rows.length)$('#list').innerHTML='<p class="empty">Files can\'t be reached yet — check your connection.</p>'},10000);
- col.orderBy('updated','desc').onSnapshot(s=>{clearTimeout(timer);rows=s.docs.map(d=>d.data());render()},()=>{clearTimeout(timer);$('#list').innerHTML='<p class="empty">The file list stopped updating. Reload the page to reconnect.</p>'});
- const list=$('#list');
- list.addEventListener('click',async e=>{
+ const timer=setTimeout(()=>{if(!rows.length&&$('#list'))$('#list').innerHTML='<p class="empty">Files can\'t be reached yet — check your connection.</p>'},10000);
+ unsub=col.orderBy('updated','desc').onSnapshot(s=>{clearTimeout(timer);rows=s.docs.map(d=>d.data());render()},err=>{clearTimeout(timer);if($('#list'))$('#list').innerHTML=err&&err.code==='permission-denied'?'<p class="empty">This account is not on the staff list. Ask the owner to add your email in the Firestore rules.</p>':'<p class="empty">The file list stopped updating. Reload the page to reconnect.</p>'});
+ $('#list').addEventListener('click',async e=>{
   const btn=e.target.closest('button');if(!btn)return;
-  const code=btn.closest('.row').dataset.code,ref=col.doc(code),r=rows.find(x=>x.code===code);
+  const code=btn.closest('.row').dataset.code,ref=col.doc(code),r=rows.find(x=>x.code===code);if(!r)return;
   try{
    if(btn.dataset.lv!=null){const v=+btn.dataset.lv;if(v===r.stage)return;await ref.update({stage:v,updated:Date.now()});toast(code+': '+STAGES[v][0])}
    else if(btn.dataset.a==='att'){await ref.update({attention:!r.attention,updated:Date.now()})}
    else if(btn.dataset.a==='note'){const v=btn.parentNode.querySelector('input').value.trim();await ref.update({note:v,updated:Date.now()});toast('Note saved')}
-   else if(btn.dataset.a==='copy'){await navigator.clipboard.writeText(`Hello ${r.name}, thank you for choosing FlyMax. Your tracking ID is ${code}. You can follow your ${r.service} file on our website under "Track your document".`);toast('Message copied')}
+   else if(btn.dataset.a==='copy'){await navigator.clipboard.writeText(`Hello ${r.name}, thank you for choosing FlyMax. Your tracking ID is ${code}. Track your ${r.service} file here: ${location.origin}${location.pathname}#track`);toast('Message copied')}
    else if(btn.dataset.a==='del'){if(btn.dataset.sure){await ref.delete();toast('File deleted')}else{btn.dataset.sure=1;btn.textContent='Tap again to delete';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.sure;btn.textContent='Delete'}},3500)}}
   }catch(err){toast('Could not update. Try again.')}
  });
