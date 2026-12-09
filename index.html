@@ -203,6 +203,32 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 </section>
 
 <style>
+.svc{background:var(--soft)}
+.svc .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.svc .head p{color:var(--mut);margin:0}
+.carousel{display:grid;justify-items:center;gap:14px}
+.car{width:min(380px,86vw);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;box-shadow:0 20px 50px rgba(11,23,51,.28)}
+.car::-webkit-scrollbar{display:none}
+.car figure{flex:0 0 100%;margin:0;scroll-snap-align:center;position:relative;aspect-ratio:1;background:#0b1733}
+.car svg{width:100%;height:100%;display:block}
+.car figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;background:linear-gradient(transparent,rgba(6,14,34,.92) 45%);color:#fff;font:800 22px Montserrat,sans-serif}
+.car figcaption small{display:block;font:600 14px Manrope,sans-serif;color:#cfd7ea;margin-top:4px}
+.carnav{display:flex;align-items:center;gap:16px}
+.carnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.carnav button:hover{background:var(--gold);color:#0b1733}
+.carnav span{min-width:64px;text-align:center;font-weight:700;color:var(--mut)}
+</style>
+<section class="band svc" id="our-services">
+ <div class="wrap">
+  <div class="head"><div><span class="eyebrow">Our services</span><h2>Everything you need, in one place</h2><p>Document clearance, legal translation, visas and travel — swipe through, or see the full list.</p></div><a class="btn gold" href="#services">View all</a></div>
+  <div class="carousel">
+   <div class="car" id="car" tabindex="0" aria-label="Services carousel"></div>
+   <div class="carnav"><button id="prev" aria-label="Previous service">‹</button><span id="count">1 / 12</span><button id="next" aria-label="Next service">›</button></div>
+  </div>
+ </div>
+</section>
+
+<style>
 .why{background:var(--bg)}
 .why .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
 .feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -252,31 +278,6 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
  </div>
 </section>
 
-<style>
-.svc{background:var(--soft)}
-.svc .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
-.svc .head p{color:var(--mut);margin:0}
-.carousel{display:grid;justify-items:center;gap:14px}
-.car{width:min(380px,86vw);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;box-shadow:0 20px 50px rgba(11,23,51,.28)}
-.car::-webkit-scrollbar{display:none}
-.car figure{flex:0 0 100%;margin:0;scroll-snap-align:center;position:relative;aspect-ratio:1;background:#0b1733}
-.car svg{width:100%;height:100%;display:block}
-.car figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;background:linear-gradient(transparent,rgba(6,14,34,.92) 45%);color:#fff;font:800 22px Montserrat,sans-serif}
-.car figcaption small{display:block;font:600 14px Manrope,sans-serif;color:#cfd7ea;margin-top:4px}
-.carnav{display:flex;align-items:center;gap:16px}
-.carnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
-.carnav button:hover{background:var(--gold);color:#0b1733}
-.carnav span{min-width:64px;text-align:center;font-weight:700;color:var(--mut)}
-</style>
-<section class="band svc" id="our-services">
- <div class="wrap">
-  <div class="head"><div><span class="eyebrow">Our services</span><h2>Everything you need, in one place</h2><p>Document clearance, legal translation, visas and travel — swipe through, or see the full list.</p></div><a class="btn gold" href="#services">View all</a></div>
-  <div class="carousel">
-   <div class="car" id="car" tabindex="0" aria-label="Services carousel"></div>
-   <div class="carnav"><button id="prev" aria-label="Previous service">‹</button><span id="count">1 / 12</span><button id="next" aria-label="Next service">›</button></div>
-  </div>
- </div>
-</section>
 
 <style>
 .contact{background:var(--deep);color:#fff}
@@ -398,11 +399,11 @@ footer a{color:#cfd7ea}
 {
 /* ---- Shop details: replace with your real details ---- */
 const SHOP={
- wa:'971500000000',            // WhatsApp number, country code first, digits only
- phone:'+971 50 000 0000',
- email:'Add your email address',
- address:'Add your shop address here',
- hours:'Add your opening hours'
+ wa:'+97433518822',            // WhatsApp number, country code first, digits only
+ phone:'+97433518822',
+ email:'flymaxservicesinfo@gmail.com',
+ address:'Building No: 508/02 · Street No: 1303, Zone No: 56 · Barwa City, Qatar, P.O. Box: 35191',
+ hours:'9 AM-10 PM'
 };
 const STAGES=[
  ['Documents received','We have your papers and opened your file.'],
