@@ -135,7 +135,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
    <rect width="1600" height="900" fill="url(#s1)"/>
    <rect x="140" y="110" width="660" height="480" rx="6" fill="#0c1a3d" stroke="#2a4687" stroke-width="10"/>
    <rect x="170" y="330" width="90" height="250" fill="url(#win)"/><rect x="275" y="250" width="110" height="330" fill="url(#win)"/><rect x="400" y="380" width="80" height="200" fill="url(#win)"/><rect x="495" y="200" width="120" height="380" fill="url(#win)"/><rect x="630" y="300" width="150" height="280" fill="url(#win)"/>
-   <circle cx="690" cy="190" r="34" fill="#f3cf7a" opacity=".85"/>
+   
    <rect x="465" y="110" width="10" height="480" fill="#2a4687"/>
    <rect y="760" width="1600" height="140" fill="#08112a"/>
    <rect x="620" y="610" width="900" height="26" rx="4" fill="#3d2c20"/><rect x="660" y="636" width="22" height="160" fill="#2b1f17"/><rect x="1460" y="636" width="22" height="160" fill="#2b1f17"/>
@@ -191,9 +191,9 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
   </svg></div>
  </div>
  <div class="in">
-  <span class="pill"><span class="st" aria-label="Five stars">★★★★★</span> Best solution to discover your way</span>
+  <span class="pill"><span class="st" aria-label="Five stars">★★★★★</span> Best Solution to Discover Your Way</span>
   <h1>Fly<b>Max</b></h1>
-  <p class="lead">FlyMax gives a solution for all your dreams and plans — visas, document clearance, attestation, translation and travel, handled by one trusted team from the first form to the final stamp.</p>
+  <p class="lead">FlyMax provides solutions for all your travel and documentation needs — including visas, document clearance, attestation, translation and travel services. Our trusted team is here to assist you at every step, from the initial application to the final approval.</p>
   <div class="cta">
    <a class="btn gold" data-wa="Hello FlyMax, I would like to request a solution." href="#contact"><svg><use href="#ic-wa"/></svg>Request for solutions</a>
    <a class="btn ghost" href="#track">Track your document</a>
@@ -206,8 +206,11 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 .svc{background:var(--soft)}
 .svc .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
 .svc .head p{color:var(--mut);margin:0}
+.cars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+@media(max-width:760px){.cars{grid-template-columns:1fr}}
 .carousel{display:grid;justify-items:center;gap:14px}
-.car{width:min(380px,86vw);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;box-shadow:0 20px 50px rgba(11,23,51,.28)}
+.carousel h3{font-size:24px;margin:0;justify-self:center}
+.car{width:min(400px,100%);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px;box-shadow:0 20px 50px rgba(11,23,51,.28)}
 .car::-webkit-scrollbar{display:none}
 .car figure{flex:0 0 100%;margin:0;scroll-snap-align:center;position:relative;aspect-ratio:1;background:#0b1733}
 .car svg{width:100%;height:100%;display:block}
@@ -220,10 +223,18 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 </style>
 <section class="band svc" id="our-services">
  <div class="wrap">
-  <div class="head"><div><span class="eyebrow">Our services</span><h2>Everything you need, in one place</h2><p>Document clearance, legal translation, visas and travel — swipe through, or see the full list.</p></div><a class="btn gold" href="#services">View all</a></div>
-  <div class="carousel">
-   <div class="car" id="car" tabindex="0" aria-label="Services carousel"></div>
-   <div class="carnav"><button id="prev" aria-label="Previous service">‹</button><span id="count">1 / 12</span><button id="next" aria-label="Next service">›</button></div>
+  <div class="head"><div><span class="eyebrow">Our services</span><h2>Everything you need, in one place</h2><p>Services for individuals and for companies — swipe through each list, or see everything on one page.</p></div><a class="btn gold" href="#services">View all</a></div>
+  <div class="cars">
+  <div class="carousel" data-g="ind">
+   <h3>For Individuals</h3>
+   <div class="car" tabindex="0" aria-label="Services for individuals"></div>
+   <div class="carnav"><button class="prev" aria-label="Previous service">‹</button><span class="count"></span><button class="next" aria-label="Next service">›</button></div>
+  </div>
+  <div class="carousel" data-g="corp">
+   <h3>For Corporates</h3>
+   <div class="car" tabindex="0" aria-label="Services for corporates"></div>
+   <div class="carnav"><button class="prev" aria-label="Previous service">‹</button><span class="count"></span><button class="next" aria-label="Next service">›</button></div>
+  </div>
   </div>
  </div>
 </section>
@@ -250,7 +261,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
    <div class="feat"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#1b3a78"/><path d="M13 23l6 6 12-13" stroke="#e6b54a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Checked before submission</h3><p>Every document is reviewed for errors, so applications aren't rejected for small mistakes.</p></div>
    <div class="feat"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#1b3a78"/><circle cx="22" cy="22" r="11" stroke="#e6b54a" stroke-width="3.5" fill="none"/><path d="M22 16v6l4 3" stroke="#e6b54a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><h3>Live status updates</h3><p>Follow your file online with your tracking ID — no need to call and ask.</p></div>
    <div class="feat"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#1b3a78"/><path d="M12 30V18l10-6 10 6v12z" stroke="#e6b54a" stroke-width="3.5" fill="none" stroke-linejoin="round"/><path d="M19 30v-7h6v7" stroke="#e6b54a" stroke-width="3.5" fill="none"/></svg><h3>One desk for everything</h3><p>Visas, attestation, translation, tickets and holidays — all under one roof.</p></div>
-   <div class="feat"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#1b3a78"/><path d="M14 18h16M14 24h16M14 30h10" stroke="#e6b54a" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Clear, upfront pricing</h3><p>You know the fees and the documents needed before we start. No surprises.</p></div>
+   <div class="feat"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#1b3a78"/><path d="M14 18h16M14 24h16M14 30h10" stroke="#e6b54a" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Clear and Transparent Pricing</h3><p>You know the fees and documents needed before we start. No surprise.</p></div>
   </div>
  </div>
 </section>
@@ -288,6 +299,7 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
 .info svg{width:28px;height:28px;flex:none;color:var(--gold)}
 .info b{display:block;font-size:14px;color:var(--gold);font-weight:700}
 .info span{font-size:17px;overflow-wrap:anywhere}
+.maplink{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#0b1733!important;font-weight:700;font-size:15px;text-decoration:none}.maplink:hover{background:var(--gold2)}.info .maplink svg{color:#0b1733;width:18px;height:18px}
 .logoline{display:flex;align-items:center;gap:14px;margin-bottom:18px}.logoline img{width:64px;height:64px}
 .logoline .word{font-size:30px}
 .logoline small{display:block;font:600 12px Manrope,sans-serif;letter-spacing:.06em;color:#cfd7ea}
@@ -314,7 +326,10 @@ footer a{color:#cfd7ea}
 .phead{background:var(--navy);color:#fff;padding:clamp(40px,6vw,72px) max(5vw,16px)}
 .phead p{color:#c6cfe4;margin:0}
 .back{display:inline-block;margin-bottom:14px;color:var(--gold);text-decoration:none;font-weight:700}
-.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px}
+.all{display:grid;gap:clamp(40px,6vw,72px)}
+.allgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px}
+.grp h2{margin-bottom:20px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.jump a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:2px solid var(--gold);color:#fff;text-decoration:none;font-weight:700}.jump a:hover{background:var(--gold);color:#0b1733}
 .scard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .scard>svg{width:100%;aspect-ratio:16/10;display:block}
 .scard .tx{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -322,7 +337,7 @@ footer a{color:#cfd7ea}
 .scard .btn{align-self:flex-start;min-height:44px;margin-top:8px}
 </style>
 <main id="v-services" class="page" hidden>
- <div class="phead"><div class="wrap"><a class="back" href="#home">← Back to home</a><h2>All FlyMax services</h2><p>Choose a service and message us directly — we'll reply with the documents needed and the fee.</p></div></div>
+ <div class="phead"><div class="wrap"><a class="back" href="#home">← Back to home</a><h2>All FlyMax services</h2><p>Choose a service and message us directly — we'll reply with the documents needed and the fee.</p><div class="jump"><a href="#all-ind" data-jump>For Individuals</a><a href="#all-corp" data-jump>For Corporates</a></div></div></div>
  <div class="band"><div class="wrap all" id="all"></div></div>
 </main>
 
@@ -352,7 +367,7 @@ footer a{color:#cfd7ea}
 <main id="v-track" class="page" hidden>
  <div class="phead"><div class="wrap"><a class="back" href="#home">← Back to home</a><h2>Track your document</h2><p>Enter the tracking ID from your FlyMax receipt or WhatsApp message.</p></div></div>
  <div class="band"><div class="trackbox">
-  <form class="tform" id="tform"><label for="tcode" class="sr" hidden>Tracking ID</label><input id="tcode" placeholder="e.g. FM-7K2Q9X" autocomplete="off" required><button class="btn gold" type="submit">Check status</button></form>
+  <form class="tform" id="tform"><label for="tcode" class="sr" hidden>Tracking ID</label><input id="tcode" placeholder="e.g. FM-26-4821" autocomplete="off" required><button class="btn gold" type="submit">Check status</button></form>
   <p class="hint">Lost your tracking ID? <a data-wa="Hello FlyMax, I need my document tracking ID. My name is " href="#contact">Ask us on WhatsApp</a>.</p>
   <div id="tout"></div>
  </div></div>
@@ -392,18 +407,16 @@ footer a{color:#cfd7ea}
 <footer><span>© <span id="yr"></span> FlyMax Tourism Services and Trading</span><span><a href="#services">Services</a> · <a href="#track">Track document</a> · <a href="#admin">Staff panel</a></span></footer>
 <div class="toast" id="toast" hidden></div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 {
 /* ---- Shop details: replace with your real details ---- */
 const SHOP={
- wa:'+97433518822',            // WhatsApp number, country code first, digits only
- phone:'+97433518822',
+ wa:'97433518822',            // WhatsApp number, country code first, digits only (no +)
+ phone:'+974 3351 8822',
  email:'flymaxservicesinfo@gmail.com',
  address:'Building No: 508/02 · Street No: 1303, Zone No: 56 · Barwa City, Qatar, P.O. Box: 35191',
- hours:'9 AM-10 PM'
+ hours:'Every day, 9:00 AM – 10:00 PM',
+ map:'https://maps.app.goo.gl/wfyg9cPD9Cpsefbe9'   // Google Maps link for the office
 };
 const STAGES=[
  ['Documents received','We have your papers and opened your file.'],
@@ -414,33 +427,72 @@ const STAGES=[
 ];
 const G='#e6b54a',W='#ffffff',L='#9fb6e8',B='#1b3a78',D='#0b1733';
 const bg='<rect width="200" height="200" fill="url(#artbg)"/><circle cx="168" cy="34" r="60" fill="#e6b54a" opacity=".08"/>';
+const ART={
+ translate:`<g transform="rotate(-8 80 95)"><rect x="40" y="42" width="78" height="104" rx="6" fill="${W}"/><text x="79" y="104" font-size="40" font-weight="800" fill="${B}" text-anchor="middle" font-family="Montserrat">A</text></g><g transform="rotate(7 125 105)"><rect x="88" y="52" width="78" height="104" rx="6" fill="${G}"/><text x="127" y="116" font-size="40" font-weight="800" fill="${D}" text-anchor="middle">ع</text></g><path d="M70 24h60m-10-8 10 8-10 8M80 16l-10 8 10 8" stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ attest:`<rect x="50" y="30" width="96" height="128" rx="6" fill="${W}"/><path d="M66 56h64M66 72h64M66 88h50M66 104h58" stroke="${L}" stroke-width="6" stroke-linecap="round"/><circle cx="138" cy="140" r="30" fill="${G}"/><circle cx="138" cy="140" r="21" fill="none" stroke="${D}" stroke-width="3" stroke-dasharray="4 4"/><path d="M127 140l8 8 14-16" stroke="${D}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ visa:`<rect x="52" y="34" width="88" height="128" rx="10" fill="#122a5c" stroke="${G}" stroke-width="3"/><circle cx="96" cy="86" r="24" fill="none" stroke="${G}" stroke-width="4"/><path d="M72 86h48M96 62c-12 14-12 34 0 48M96 62c12 14 12 34 0 48" stroke="${G}" stroke-width="3" fill="none"/><text x="96" y="140" font-size="12" font-weight="700" fill="${G}" text-anchor="middle" font-family="Montserrat">PASSPORT</text><g transform="rotate(-14 140 132)"><rect x="108" y="112" width="70" height="40" rx="6" fill="none" stroke="${W}" stroke-width="4"/><text x="143" y="139" font-size="17" font-weight="800" fill="${W}" text-anchor="middle" font-family="Montserrat">VISA</text></g>`,
+ id:`<rect x="28" y="58" width="144" height="92" rx="12" fill="${W}"/><rect x="28" y="58" width="144" height="22" rx="12" fill="${G}"/><rect x="40" y="90" width="42" height="48" rx="6" fill="${L}"/><circle cx="61" cy="106" r="9" fill="${B}"/><path d="M47 136c2-12 26-12 28 0" fill="${B}"/><path d="M94 98h62M94 114h48M94 130h56" stroke="${L}" stroke-width="6" stroke-linecap="round"/>`,
+ gov:`<path d="M32 78L100 40l68 38z" fill="${G}"/><rect x="38" y="78" width="124" height="10" fill="${W}"/><g fill="${W}"><rect x="48" y="94" width="14" height="52"/><rect x="78" y="94" width="14" height="52"/><rect x="108" y="94" width="14" height="52"/><rect x="138" y="94" width="14" height="52"/></g><rect x="32" y="146" width="136" height="14" fill="${W}"/><circle cx="160" cy="160" r="20" fill="${G}"/><path d="M151 160l6 6 11-12" stroke="${D}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ biz:`<rect x="36" y="70" width="128" height="86" rx="12" fill="${G}"/><path d="M78 70V56q0-8 8-8h28q8 0 8 8v14" stroke="${W}" stroke-width="8" fill="none"/><rect x="36" y="102" width="128" height="8" fill="${D}" opacity=".35"/><rect x="88" y="96" width="24" height="20" rx="4" fill="${W}"/>`,
+ plane:`<path d="M30 160Q80 70 168 52" stroke="${W}" stroke-width="3" stroke-dasharray="6 8" fill="none" opacity=".6"/><g transform="translate(118 30) rotate(50 30 60) scale(.62)"><path fill="${G}" d="M60 0c6 0 9 8 9 18v32l58 30v14l-58-16v34l16 12v10l-25-7-25 7v-10l16-12v-34L-7 94V80l58-30V18C51 8 54 0 60 0z"/></g>`,
+ holiday:`<circle cx="140" cy="66" r="26" fill="${G}"/><path d="M0 150q25-12 50 0t50 0 50 0 50 0V200H0z" fill="#2c5bb0"/><path d="M0 166q25-12 50 0t50 0 50 0 50 0V200H0z" fill="${B}"/><path d="M70 152q-4-50 12-88" stroke="#8a5a36" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="#3c9467"><path d="M82 62q-30-10-46 8 24-4 46-8z"/><path d="M82 62q20-26 46-18-26 4-46 18z"/><path d="M82 62q-6-28-30-34 18 14 30 34z"/><path d="M82 62q30 0 40 22-22-16-40-22z"/></g>`,
+ hotel:`<rect x="58" y="36" width="84" height="128" rx="6" fill="${W}"/><g fill="${L}"><rect x="70" y="50" width="16" height="16"/><rect x="92" y="50" width="16" height="16"/><rect x="114" y="50" width="16" height="16"/><rect x="70" y="76" width="16" height="16"/><rect x="92" y="76" width="16" height="16"/><rect x="114" y="76" width="16" height="16"/><rect x="70" y="102" width="16" height="16"/><rect x="92" y="102" width="16" height="16"/><rect x="114" y="102" width="16" height="16"/></g><rect x="88" y="130" width="24" height="34" fill="${G}"/><rect x="40" y="164" width="120" height="8" rx="4" fill="${G}"/>`,
+ shield:`<path d="M100 30l56 20v42c0 36-24 60-56 74-32-14-56-38-56-74V50z" fill="${G}"/><path d="M78 98l16 16 30-34" stroke="${D}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ typing:`<rect x="42" y="50" width="116" height="78" rx="8" fill="${W}"/><rect x="50" y="58" width="100" height="62" rx="4" fill="${B}"/><path d="M60 74h52M60 88h70M60 102h40" stroke="${L}" stroke-width="5" stroke-linecap="round"/><rect x="104" y="98" width="4" height="12" fill="${G}"/><path d="M28 140h144l-12 16H40z" fill="${G}"/>`,
+ family:`<use href="#pa" x="36" y="44" width="52" height="138" fill="${W}"/><use href="#pw" x="112" y="54" width="48" height="128" fill="${G}"/><use href="#pa" x="82" y="104" width="30" height="80" fill="${L}"/><path d="M100 36c-6-8-18-4-16 6 2 8 16 14 16 14s14-6 16-14c2-10-10-14-16-6z" fill="${G}"/>`,
+ verify:`<rect x="44" y="34" width="84" height="112" rx="6" fill="${W}"/><path d="M58 58h56M58 74h56M58 90h40" stroke="${L}" stroke-width="6" stroke-linecap="round"/><circle cx="124" cy="122" r="28" fill="#0b1733" stroke="${G}" stroke-width="9"/><path d="M144 142l20 20" stroke="${G}" stroke-width="12" stroke-linecap="round"/><path d="M112 122l8 8 14-16" stroke="${G}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ heart:`<path d="M100 132c-30-20-50-38-50-60 0-15 11-26 25-26 11 0 20 6 25 16 5-10 14-16 25-16 14 0 25 11 25 26 0 22-20 40-50 60z" fill="${G}"/><path d="M26 150q34-10 56 4l18 10 18-10q22-14 56-4v24H26z" fill="${W}"/>`,
+ equiv:`<rect x="24" y="52" width="64" height="86" rx="6" fill="${W}"/><rect x="112" y="52" width="64" height="86" rx="6" fill="${G}"/><path d="M36 72h40M36 86h40M36 100h26" stroke="${L}" stroke-width="5" stroke-linecap="round"/><path d="M124 72h40M124 86h40M124 100h26" stroke="${D}" stroke-width="5" stroke-linecap="round" opacity=".45"/><path d="M92 86h16M92 100h16" stroke="${W}" stroke-width="6" stroke-linecap="round"/><circle cx="56" cy="122" r="8" fill="${G}"/><circle cx="144" cy="122" r="8" fill="${W}"/>`,
+ health:`<rect x="48" y="40" width="104" height="124" rx="12" fill="${W}"/><rect x="82" y="30" width="36" height="20" rx="6" fill="${G}"/><path d="M100 72v48M76 96h48" stroke="#c0392b" stroke-width="16" stroke-linecap="round"/><path d="M70 144h60" stroke="${L}" stroke-width="6" stroke-linecap="round"/>`,
+ engineer:`<path d="M40 128q0-62 60-62t60 62z" fill="${G}"/><rect x="28" y="124" width="144" height="18" rx="9" fill="${G}"/><rect x="92" y="56" width="16" height="44" rx="6" fill="${W}"/><path d="M58 98q6-22 22-30M142 98q-6-22-22-30" stroke="${D}" stroke-width="4" fill="none" opacity=".35"/><path d="M60 164h80" stroke="${W}" stroke-width="6" stroke-linecap="round"/>`,
+ exam:`<rect x="40" y="32" width="96" height="132" rx="8" fill="${W}"/><g stroke="${B}" stroke-width="4" fill="none"><rect x="54" y="52" width="16" height="16" rx="3"/><rect x="54" y="84" width="16" height="16" rx="3"/><rect x="54" y="116" width="16" height="16" rx="3"/></g><path d="M57 60l5 5 9-10M57 92l5 5 9-10" stroke="${G}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M80 60h42M80 92h42M80 124h42" stroke="${L}" stroke-width="5" stroke-linecap="round"/><g transform="rotate(30 152 110)"><rect x="143" y="56" width="18" height="84" rx="3" fill="${G}"/><path d="M143 140l9 18 9-18z" fill="${W}"/></g>`,
+ web:`<rect x="24" y="40" width="152" height="118" rx="10" fill="${W}"/><path d="M24 50q0-10 10-10h132q10 0 10 10v12H24z" fill="${G}"/><circle cx="38" cy="51" r="4" fill="${D}"/><circle cx="50" cy="51" r="4" fill="${D}"/><circle cx="62" cy="51" r="4" fill="${D}"/><rect x="38" y="74" width="56" height="42" rx="4" fill="${L}"/><path d="M104 78h58M104 92h58M104 106h38M38 130h124M38 144h84" stroke="${L}" stroke-width="5" stroke-linecap="round"/>`,
+ app:`<rect x="22" y="44" width="124" height="86" rx="8" fill="${W}"/><rect x="30" y="52" width="108" height="68" rx="3" fill="${B}"/><path d="M72 130h24l6 18H66z" fill="${W}"/><rect x="58" y="146" width="52" height="8" rx="4" fill="${W}"/><path d="M42 70h40M42 84h60M42 98h30" stroke="${L}" stroke-width="5" stroke-linecap="round"/><rect x="124" y="72" width="54" height="96" rx="10" fill="${G}"/><rect x="130" y="82" width="42" height="68" rx="3" fill="${D}"/><circle cx="151" cy="159" r="4" fill="${D}"/>`,
+ chart:`<path d="M34 160h132" stroke="${W}" stroke-width="5" stroke-linecap="round"/><rect x="46" y="118" width="24" height="40" rx="3" fill="${L}"/><rect x="82" y="96" width="24" height="62" rx="3" fill="${L}"/><rect x="118" y="72" width="24" height="86" rx="3" fill="${G}"/><path d="M42 100l40-28 26 14 48-44" stroke="${G}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M138 42h20v20" stroke="${G}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ cert:`<rect x="28" y="42" width="144" height="102" rx="6" fill="${W}"/><rect x="36" y="50" width="128" height="86" rx="3" fill="none" stroke="${G}" stroke-width="3"/><path d="M56 74h88M56 90h88M56 106h50" stroke="${L}" stroke-width="5" stroke-linecap="round"/><path d="M128 146l-8 26 18-9 18 9-8-26z" fill="${G}"/><circle cx="138" cy="132" r="20" fill="${G}"/><circle cx="138" cy="132" r="12" fill="none" stroke="${D}" stroke-width="3" opacity=".4"/>`,
+ bank:`<path d="M28 76L100 38l72 38z" fill="${W}"/><g fill="${W}"><rect x="42" y="84" width="14" height="54"/><rect x="72" y="84" width="14" height="54"/><rect x="114" y="84" width="14" height="54"/><rect x="144" y="84" width="14" height="54"/></g><rect x="28" y="138" width="144" height="14" fill="${W}"/><circle cx="100" cy="62" r="9" fill="${G}"/><circle cx="160" cy="152" r="24" fill="${G}"/><text x="160" y="158" font-size="15" font-weight="800" text-anchor="middle" fill="${D}" font-family="Montserrat">QR</text>`,
+ team:`<use href="#pa" x="40" y="44" width="56" height="150" fill="${W}"/><use href="#pa" x="104" y="44" width="56" height="150" fill="${G}"/><path d="M90 104q10-8 20 0" stroke="${L}" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+ trade:`<rect x="32" y="72" width="136" height="70" rx="4" fill="${G}"/><g stroke="${D}" stroke-width="4" opacity=".3"><path d="M54 80v54M76 80v54M100 80v54M124 80v54M146 80v54"/></g><path d="M40 50h56m-12-10 12 10-12 10M160 164h-56m12-10-12 10 12 10" stroke="${W}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ tax:`<rect x="56" y="28" width="88" height="140" rx="12" fill="${W}"/><rect x="68" y="42" width="64" height="30" rx="4" fill="${B}"/><text x="126" y="64" font-size="18" font-weight="800" fill="${G}" text-anchor="end" font-family="Montserrat">%</text><g fill="${L}"><rect x="68" y="84" width="17" height="17" rx="3"/><rect x="91" y="84" width="17" height="17" rx="3"/><rect x="68" y="108" width="17" height="17" rx="3"/><rect x="91" y="108" width="17" height="17" rx="3"/><rect x="68" y="132" width="17" height="17" rx="3"/><rect x="91" y="132" width="17" height="17" rx="3"/></g><rect x="114" y="84" width="18" height="65" rx="3" fill="${G}"/>`,
+ promo:`<path d="M54 82h24l62-34v104l-62-34H54z" fill="${G}"/><rect x="38" y="82" width="22" height="36" rx="4" fill="${W}"/><path d="M70 118l10 38h18l-8-38z" fill="${W}"/><path d="M154 80q14 20 0 40M166 66q26 34 0 68" stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+ tag:`<path d="M42 46h62l62 62-58 58-62-62V54q0-8 8-8z" fill="${G}"/><circle cx="66" cy="70" r="10" fill="${D}"/><path d="M92 112l30-30M104 124l30-30" stroke="${D}" stroke-width="6" stroke-linecap="round" opacity=".45"/>`
+};
+const GROUPS={ind:'For Individuals',corp:'For Corporates'};
 const SERVICES=[
- ['Legal translation','Certified legal translation of certificates, contracts and court papers — Arabic, English and more.',
-  `<g transform="rotate(-8 80 95)"><rect x="40" y="42" width="78" height="104" rx="6" fill="${W}"/><text x="79" y="104" font-size="40" font-weight="800" fill="${B}" text-anchor="middle" font-family="Montserrat">A</text></g><g transform="rotate(7 125 105)"><rect x="88" y="52" width="78" height="104" rx="6" fill="${G}"/><text x="127" y="116" font-size="40" font-weight="800" fill="${D}" text-anchor="middle">ع</text></g><path d="M70 24h60m-10-8 10 8-10 8M80 16l-10 8 10 8" stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
- ['Document attestation','Degree, marriage, birth and commercial documents attested through every required office.',
-  `<rect x="50" y="30" width="96" height="128" rx="6" fill="${W}"/><path d="M66 56h64M66 72h64M66 88h50M66 104h58" stroke="${L}" stroke-width="6" stroke-linecap="round"/><circle cx="138" cy="140" r="30" fill="${G}"/><circle cx="138" cy="140" r="21" fill="none" stroke="${D}" stroke-width="3" stroke-dasharray="4 4"/><path d="M127 140l8 8 14-16" stroke="${D}" stroke-width="5" fill="none" stroke-linecap="round"/>`],
- ['Visit & tourist visas','Short and long-term visit visas for family, friends and tourists, applied and tracked for you.',
-  `<rect x="52" y="34" width="88" height="128" rx="10" fill="#122a5c" stroke="${G}" stroke-width="3"/><circle cx="96" cy="86" r="24" fill="none" stroke="${G}" stroke-width="4"/><path d="M72 86h48M96 62c-12 14-12 34 0 48M96 62c12 14 12 34 0 48" stroke="${G}" stroke-width="3" fill="none"/><text x="96" y="140" font-size="12" font-weight="700" fill="${G}" text-anchor="middle" font-family="Montserrat">PASSPORT</text><g transform="rotate(-14 140 132)"><rect x="108" y="112" width="70" height="40" rx="6" fill="none" stroke="${W}" stroke-width="4"/><text x="143" y="139" font-size="17" font-weight="800" fill="${W}" text-anchor="middle" font-family="Montserrat">VISA</text></g>`],
- ['Residence visa & ID','Employment and residence visa processing, renewals, ID card applications and medical bookings.',
-  `<rect x="28" y="58" width="144" height="92" rx="12" fill="${W}"/><rect x="28" y="58" width="144" height="22" rx="12" fill="${G}"/><rect x="40" y="90" width="42" height="48" rx="6" fill="${L}"/><circle cx="61" cy="106" r="9" fill="${B}"/><path d="M47 136c2-12 26-12 28 0" fill="${B}"/><path d="M94 98h62M94 114h48M94 130h56" stroke="${L}" stroke-width="6" stroke-linecap="round"/>`],
- ['Government document clearance','PRO services: we visit the ministries and offices, submit and follow up — you stay at work.',
-  `<path d="M32 78L100 40l68 38z" fill="${G}"/><rect x="38" y="78" width="124" height="10" fill="${W}"/><g fill="${W}"><rect x="48" y="94" width="14" height="52"/><rect x="78" y="94" width="14" height="52"/><rect x="108" y="94" width="14" height="52"/><rect x="138" y="94" width="14" height="52"/></g><rect x="32" y="146" width="136" height="14" fill="${W}"/><circle cx="160" cy="160" r="20" fill="${G}"/><path d="M151 160l6 6 11-12" stroke="${D}" stroke-width="4" fill="none" stroke-linecap="round"/>`],
- ['Business setup & licences','Trade licence applications, renewals, amendments and company document work.',
-  `<rect x="36" y="70" width="128" height="86" rx="12" fill="${G}"/><path d="M78 70V56q0-8 8-8h28q8 0 8 8v14" stroke="${W}" stroke-width="8" fill="none"/><rect x="36" y="102" width="128" height="8" fill="${D}" opacity=".35"/><rect x="88" y="96" width="24" height="20" rx="4" fill="${W}"/>`],
- ['Air ticketing','Best-fare flight tickets worldwide, date changes and group bookings.',
-  `<path d="M30 160Q80 70 168 52" stroke="${W}" stroke-width="3" stroke-dasharray="6 8" fill="none" opacity=".6"/><g transform="translate(118 30) rotate(50 30 60) scale(.62)"><path fill="${G}" d="M60 0c6 0 9 8 9 18v32l58 30v14l-58-16v34l16 12v10l-25-7-25 7v-10l16-12v-34L-7 94V80l58-30V18C51 8 54 0 60 0z"/></g>`],
- ['Holiday packages','Tailor-made family holidays and tours with flights, hotels, visas and transfers in one plan.',
-  `<circle cx="140" cy="66" r="26" fill="${G}"/><path d="M0 150q25-12 50 0t50 0 50 0 50 0V200H0z" fill="#2c5bb0"/><path d="M0 166q25-12 50 0t50 0 50 0 50 0V200H0z" fill="${B}"/><path d="M70 152q-4-50 12-88" stroke="#8a5a36" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="#3c9467"><path d="M82 62q-30-10-46 8 24-4 46-8z"/><path d="M82 62q20-26 46-18-26 4-46 18z"/><path d="M82 62q-6-28-30-34 18 14 30 34z"/><path d="M82 62q30 0 40 22-22-16-40-22z"/></g>`],
- ['Hotel booking','Hotels and apartments at trusted rates, matched to your budget and your visa needs.',
-  `<rect x="58" y="36" width="84" height="128" rx="6" fill="${W}"/><g fill="${L}"><rect x="70" y="50" width="16" height="16"/><rect x="92" y="50" width="16" height="16"/><rect x="114" y="50" width="16" height="16"/><rect x="70" y="76" width="16" height="16"/><rect x="92" y="76" width="16" height="16"/><rect x="114" y="76" width="16" height="16"/><rect x="70" y="102" width="16" height="16"/><rect x="92" y="102" width="16" height="16"/><rect x="114" y="102" width="16" height="16"/></g><rect x="88" y="130" width="24" height="34" fill="${G}"/><rect x="40" y="164" width="120" height="8" rx="4" fill="${G}"/>`],
- ['Travel insurance','Travel and visa medical insurance that meets embassy requirements, issued the same day.',
-  `<path d="M100 30l56 20v42c0 36-24 60-56 74-32-14-56-38-56-74V50z" fill="${G}"/><path d="M78 98l16 16 30-34" stroke="${D}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
- ['Typing & online applications','Fast, accurate typing of forms and online applications for all government services.',
-  `<rect x="42" y="50" width="116" height="78" rx="8" fill="${W}"/><rect x="50" y="58" width="100" height="62" rx="4" fill="${B}"/><path d="M60 74h52M60 88h70M60 102h40" stroke="${L}" stroke-width="5" stroke-linecap="round"/><rect x="104" y="98" width="4" height="12" fill="${G}"/><path d="M28 140h144l-12 16H40z" fill="${G}"/>`],
- ['Family visa sponsorship','Bring your family to live with you — we prepare the sponsor file and handle every step.',
-  `<use href="#pa" x="36" y="44" width="52" height="138" fill="${W}"/><use href="#pw" x="112" y="54" width="48" height="128" fill="${G}"/><use href="#pa" x="82" y="104" width="30" height="80" fill="${L}"/><path d="M100 36c-6-8-18-4-16 6 2 8 16 14 16 14s14-6 16-14c2-10-10-14-16-6z" fill="${G}"/>`]
+ ['Certificate attestation','Educational, personal and commercial certificates attested through every required office, start to finish.','attest','ind'],
+ ['Legal translation','Certified legal translation of certificates, contracts and court papers — Arabic, English and more.','translate','ind'],
+ ['DataFlow services','Primary source verification through DataFlow for healthcare and other professional licences.','verify','ind'],
+ ['NORKA & welfare','NORKA Roots registration, ID cards and welfare scheme applications for expatriates from Kerala.','heart','ind'],
+ ['Labour, Chamber & MOFA attestation','Attestation at the Ministry of Labour, Chamber of Commerce and Ministry of Foreign Affairs.','gov','ind'],
+ ['Certificate equivalency','Equivalency applications for your degrees and diplomas, prepared and followed up for you.','equiv','ind'],
+ ['Notary, Apostille & Embassy attestation','Notary, Apostille and embassy attestation for documents going to or coming from abroad.','cert','ind'],
+ ['DHP evaluation & licensing','Licence evaluation and registration support for doctors, nurses and allied health professionals.','health','ind'],
+ ['UPDA registration','Registration support for engineers and engineering professionals with UPDA.','engineer','ind'],
+ ['Visa services','Visit, tourist, family and residence visas — applied, followed up and tracked for you.','visa','ind'],
+ ['Prometric exams (various countries)','Booking and scheduling of Prometric exams for licences in many countries.','exam','ind'],
+ ['PAN card','New PAN card applications and corrections for Indian citizens living abroad.','id','ind'],
+ ['Air ticketing','Best-fare flight tickets worldwide, date changes and group bookings.','plane','ind'],
+ ['Holiday packages','Tailor-made family holidays with flights, hotels, visas and transfers in one plan.','holiday','ind'],
+ ['Hotel booking','Hotels and apartments at trusted rates, matched to your budget and your visa needs.','hotel','ind'],
+ ['Travel insurance','Travel and visa medical insurance that meets embassy requirements.','shield','ind'],
+ ['Personal websites','A personal website or online portfolio — designed, built and put online for you.','web','ind'],
+ ['Company formation','New company registration, commercial registration and trade licence — set up end to end.','biz','corp'],
+ ['Business consultancy','Practical advice on structure, licensing and the steps to start or grow your business.','chart','corp'],
+ ['Classification certificate','Company classification certificate applications and renewals.','cert','corp'],
+ ['Bank & WPS consultation','Corporate bank account opening and Wage Protection System (WPS) setup and support.','bank','corp'],
+ ['Legal translation','Certified translation of contracts, agreements and company documents.','translate','corp'],
+ ['Visa services','Work visas, quota applications and employee residence permits for your company.','visa','corp'],
+ ['Typing & Hukoomi services','Fast, accurate typing and online government applications through Hukoomi.','typing','corp'],
+ ['Sponsor arrangement','Help finding and arranging a suitable sponsor for your business.','team','corp'],
+ ['Import & export licence','Import and export licence applications and renewals for trading companies.','trade','corp'],
+ ['Tax & audit assistance','Tax registration, filing support and coordination with auditors.','tax','corp'],
+ ['Sales & promotion licence','Licences for sales offers, discounts and promotional campaigns.','promo','corp'],
+ ['PRO services','We visit the ministries and offices, submit and follow up — your team stays at work.','gov','corp'],
+ ['Price list registration','Registration and approval of your product price lists with the authorities.','tag','corp'],
+ ['Company websites','Professional company websites with your services, contact details and WhatsApp built in.','web','corp'],
+ ['Mobile & desktop applications','Custom mobile and desktop apps for your business — from idea to launch.','app','corp']
 ];
-const art=(i,v)=>`<svg viewBox="0 ${v?25:14} 200 ${v?125:200}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${SERVICES[i][2]}</svg>`;
+const art=(i,v)=>`<svg viewBox="0 ${v?25:14} 200 ${v?125:200}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${ART[SERVICES[i][2]]}</svg>`;
 const wa=m=>'https://wa.me/'+SHOP.wa+'?text='+encodeURIComponent(m);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -452,21 +504,28 @@ const wire=root=>root.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.data
 /* shop details */
 const ico={pin:'<path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/>',ph:'<path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',ml:'<path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm8 7 8-5H4z"/>',ck:'<path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.4 3.2 2-1 1.6L11 13V7h2z"/>'};
 $('#info').innerHTML=[['pin','Office address',SHOP.address],['ph','Phone & WhatsApp',SHOP.phone],['ml','Email',SHOP.email],['ck','Opening hours',SHOP.hours]].map(([i,b,s])=>`<div><svg viewBox="0 0 24 24">${ico[i]}</svg><p style="margin:0"><b>${b}</b><span>${esc(s)}</span></p></div>`).join('');
+if(SHOP.map&&/^https:\/\//.test(SHOP.map)){const a=document.createElement('a');a.className='maplink';a.href=SHOP.map;a.target='_blank';a.rel='noopener';a.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">'+ico.pin+'</svg>Open in Google Maps';$('#info div p').appendChild(a)}
 
-/* carousel + all services */
-const car=$('#car');
-car.innerHTML=SERVICES.map((s,i)=>`<figure>${art(i)}<figcaption>${s[0]}<small>${i+1} of ${SERVICES.length}</small></figcaption></figure>`).join('');
-$('#all').innerHTML=SERVICES.map((s,i)=>`<article class="scard">${art(i,1)}<div class="tx"><h3>${s[0]}</h3><p>${s[1]}</p><a class="btn wabtn" data-wa="Hello FlyMax, I need help with: ${s[0]}" href="#contact"><svg><use href="#ic-wa"/></svg>Request this</a></div></article>`).join('');
+/* carousels + all services */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const card=(i)=>{const s=SERVICES[i];return `<article class="scard">${art(i,1)}<div class="tx"><h3>${s[0]}</h3><p>${s[1]}</p><a class="btn wabtn" data-wa="Hello FlyMax, I need help with: ${s[0]}" href="#contact"><svg><use href="#ic-wa"/></svg>Request this</a></div></article>`};
+$('#all').innerHTML=Object.entries(GROUPS).map(([g,t])=>{const ids=SERVICES.map((s,i)=>s[3]===g?i:-1).filter(i=>i>=0);return `<section class="grp" id="all-${g}"><h2>${t}</h2><div class="allgrid">${ids.map(card).join('')}</div></section>`}).join('');
+document.querySelectorAll('.carousel[data-g]').forEach((box,k)=>{
+ const ids=SERVICES.map((s,i)=>s[3]===box.dataset.g?i:-1).filter(i=>i>=0),n=ids.length,car=box.querySelector('.car'),cnt=box.querySelector('.count');
+ car.innerHTML=ids.map((i,j)=>`<figure>${art(i)}<figcaption>${SERVICES[i][0]}<small>${j+1} of ${n}</small></figcaption></figure>`).join('');
+ const idx=()=>Math.round(car.scrollLeft/car.clientWidth);
+ const go=i=>{i=(i+n)%n;car.scrollTo({left:i*car.clientWidth,behavior:reduce?'auto':'smooth'})};
+ const show=()=>cnt.textContent=(idx()+1)+' / '+n;show();
+ box.querySelector('.prev').onclick=()=>go(idx()-1);box.querySelector('.next').onclick=()=>go(idx()+1);
+ car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}});
+ car.addEventListener('scroll',show,{passive:true});
+ let hold=false;
+ ['mouseenter','focusin','touchstart'].forEach(e=>box.addEventListener(e,()=>hold=true,{passive:true}));
+ ['mouseleave','focusout'].forEach(e=>box.addEventListener(e,()=>hold=false));
+ if(!reduce)setTimeout(()=>setInterval(()=>{if(!hold&&!$('#v-home').hidden&&!document.hidden)go(idx()+1)},4000),k*2000);
+});
 wire(document);
-const idx=()=>Math.round(car.scrollLeft/car.clientWidth);
-const go=i=>{const n=SERVICES.length;i=(i+n)%n;car.scrollTo({left:i*car.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-$('#prev').onclick=()=>go(idx()-1);$('#next').onclick=()=>go(idx()+1);
-car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}});
-car.addEventListener('scroll',()=>{$('#count').textContent=(idx()+1)+' / '+SERVICES.length},{passive:true});
-let hold=false;const car2=$('.carousel');
-['mouseenter','focusin','touchstart'].forEach(e=>car2.addEventListener(e,()=>hold=true,{passive:true}));
-['mouseleave','focusout'].forEach(e=>car2.addEventListener(e,()=>hold=false));
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!hold&&!$('#v-home').hidden&&!document.hidden)go(idx()+1)},3800);
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
 
 /* drawer */
 const dr=$('#drawer'),bu=$('#burger');
@@ -489,77 +548,49 @@ function route(){
 }
 addEventListener('hashchange',route);route();
 
-/* data — Firebase */
-/* ==== PASTE YOUR FIREBASE SETTINGS HERE (Firebase console → Project settings → Your apps → Web app) ==== */
-const FIREBASE_CONFIG={
- apiKey:'AIzaSyAWqJw-l87KcPBAm8pcii3lm30jtq7RTuc',
- authDomain:'flymax-ebcee.firebaseapp.com',
- projectId:'flymax-ebcee',
- storageBucket:'flymax-ebcee.firebasestorage.app',
- messagingSenderId:'81486223758',
- appId:'1:81486223758:web:facfe991d66d506eb0acdf'
-};
-let fdb=null,fauth=null;
-try{if(window.firebase&&FIREBASE_CONFIG.projectId){firebase.initializeApp(FIREBASE_CONFIG);fdb=firebase.firestore();fauth=firebase.auth()}}catch(e){fdb=null;fauth=null}
+/* data */
+const C=window.claude;
+let dbp=null;const getDb=()=>dbp||(dbp=C&&C.use?C.use('db').catch(()=>null):Promise.resolve(null));
 const norm=s=>s.trim().toUpperCase().replace(/\s+/g,'');
 const when=ms=>ms?new Date(ms).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'';
-const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const gen=()=>'FM-'+Array.from(crypto.getRandomValues(new Uint32Array(6)),n=>ABC[n%ABC.length]).join('');
 
 $('#tform').addEventListener('submit',async e=>{
  e.preventDefault();const out=$('#tout'),code=norm($('#tcode').value);
- if(!/^[A-Z0-9-]{3,30}$/.test(code)){out.innerHTML='<div class="msg">Please enter the tracking ID exactly as it appears on your receipt, for example FM-7K2Q9X.</div>';return}
+ if(!/^[A-Z0-9-]{3,30}$/.test(code)){out.innerHTML='<div class="msg">Please enter the tracking ID exactly as it appears on your receipt, for example FM-26-4821.</div>';return}
  out.innerHTML='<div class="msg">Looking up your file…</div>';
- const notFound=()=>out.innerHTML=`<div class="msg">We couldn't find <b>${esc(code)}</b>. Check the ID and try again, or <a href="${wa('Hello FlyMax, I could not find my file '+code)}" target="_blank" rel="noopener">ask us on WhatsApp</a>.</div>`;
- if(!fdb){out.innerHTML=`<div class="msg">Online tracking isn't available right now. Send your tracking ID on <a href="${wa('Hello FlyMax, please update me on my file '+code)}" target="_blank" rel="noopener">WhatsApp</a> and we'll reply with the status.</div>`;return}
+ const db=await getDb();
+ if(!db){out.innerHTML=`<div class="msg">Online tracking isn't available on this device right now. Send your tracking ID on <a href="${wa('Hello FlyMax, please update me on my file '+code)}" target="_blank" rel="noopener">WhatsApp</a> and we'll reply with the status.</div>`;return}
  try{
-  const s=await fdb.collection('files').doc(code).get();
-  if(!s.exists){notFound();return}
+  const s=await db.doc('files/'+code).get();
+  if(!s.exists){out.innerHTML=`<div class="msg">We couldn't find <b>${esc(code)}</b>. Check the ID and try again, or <a href="${wa('Hello FlyMax, I could not find my file '+code)}" target="_blank" rel="noopener">ask us on WhatsApp</a>.</div>`;return}
   const d=s.data(),st=Math.max(0,Math.min(4,+d.stage||0));
   out.innerHTML=`<div class="res"><div class="top2"><div><div class="code">${esc(d.code||code)}</div><div class="meta">${esc(d.name)} · ${esc(d.service)}</div></div><div class="meta">Last updated<br><b>${esc(when(d.updated))}</b></div></div>
   ${d.attention?'<div class="alert">Action needed from you — please contact our office or reply on WhatsApp.</div>':''}
   <ol class="stp">${STAGES.map((x,i)=>`<li class="${i<st?'done':i===st?'now':''}"><i>${i<st?'✓':i+1}</i><b>${x[0]}</b><span>${i===st?x[1]:i<st?'Completed':'Next'}</span></li>`).join('')}</ol>
   ${d.note?`<div class="note"><b>Message from FlyMax:</b> ${esc(d.note)}</div>`:''}</div>`;
- }catch(err){if(err&&err.code==='permission-denied')notFound();else out.innerHTML='<div class="msg">We couldn\'t reach the tracking service. Please try again in a moment.</div>'}
+ }catch(err){out.innerHTML='<div class="msg">We couldn\'t reach the tracking service. Please try again in a moment.</div>'}
 });
 
 /* admin */
-let started=false,rows=[],filter='',unsub=null;
-function initAdmin(){
- if(started)return;
+let started=false,rows=[],filter='';
+async function initAdmin(){
+ if(started)return;started=true;
  const adm=$('#adm');
- if(!fauth){adm.innerHTML='<p class="empty">The staff panel isn\'t set up yet. Add your Firebase settings to index.html (see README).</p>';return}
- started=true;
- fauth.onAuthStateChanged(u=>{if(unsub){unsub();unsub=null}rows=[];u?showPanel(u):showLogin()});
-}
-function showLogin(){
- const adm=$('#adm');
- adm.innerHTML=`<form class="panel" id="login" style="max-width:440px;margin:0 auto"><h3>Staff sign in</h3><div class="fgrid" style="grid-template-columns:1fr">
-  <label>Email<input id="le" type="email" required autocomplete="username"></label>
-  <label>Password<input id="lp" type="password" required autocomplete="current-password"></label>
-  <button class="btn gold" type="submit">Sign in</button><p id="lerr" class="hint" style="margin:0"></p></div></form>`;
- $('#login').addEventListener('submit',async e=>{
-  e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('#lerr').textContent='';
-  try{await fauth.signInWithEmailAndPassword($('#le').value.trim(),$('#lp').value)}
-  catch(err){$('#lerr').textContent='Wrong email or password. Please try again.'}
-  finally{b.disabled=false}
- });
-}
-function showPanel(u){
- const adm=$('#adm');
- adm.innerHTML=`<div class="tools"><span class="hint" style="margin:0">Signed in as <b id="who"></b></span><button class="sm" id="out">Sign out</button></div>
-  <form class="panel" id="addf"><h3>Add a client file</h3><div class="fgrid">
+ const user=C&&C.use?await C.use('user').catch(()=>null):null;
+ const ok=user?await user.canEdit().catch(()=>false):false;
+ const db=await getDb();
+ if(!ok||!db){adm.innerHTML='<p class="empty">This area is for FlyMax staff only. If you are a client, please use <a href="#track">Track your document</a>.</p>';started=false;return}
+ adm.innerHTML=`<form class="panel" id="addf"><h3>Add a client file</h3><div class="fgrid">
   <label>Client name<input id="fn" required maxlength="60" placeholder="e.g. Ahmed K."></label>
-  <label>Service<select id="fs">${SERVICES.map(s=>`<option>${s[0]}</option>`).join('')}</select></label>
+  <label>Service<select id="fs">${Object.entries(GROUPS).map(([g,t])=>`<optgroup label="${t}">${SERVICES.filter(s=>s[3]===g).map(s=>`<option>${s[0]}</option>`).join('')}</optgroup>`).join('')}</select></label>
   <label>Starting level<select id="fl">${STAGES.map((s,i)=>`<option value="${i}">${i+1}. ${s[0]}</option>`).join('')}</select></label>
   <label>Tracking ID<input id="fc" maxlength="30" placeholder="Auto"></label>
   <label class="wide">Note for the client (optional)<input id="fnote" maxlength="200" placeholder="e.g. Please bring your original passport on Monday"></label>
   <button class="btn gold" type="submit">Add file</button></div></form>
   <div class="tools"><h3 style="margin:0">Client files <span id="cnt" style="color:var(--mut);font-weight:600"></span></h3><input id="q" placeholder="Search name, ID or service" aria-label="Search files"></div>
   <div id="list"><p class="empty">Loading files…</p></div>`;
- $('#who').textContent=u.email||'';
- $('#out').onclick=()=>fauth.signOut();
- const col=fdb.collection('files');
+ const col=db.collection('files');
+ const gen=()=>'FM-'+String(new Date().getFullYear()).slice(2)+'-'+Math.floor(1000+Math.random()*9000);
  $('#addf').addEventListener('submit',async e=>{
   e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
   try{
@@ -569,20 +600,21 @@ function showPanel(u){
    const now=Date.now();
    await col.doc(code).set({code,name:$('#fn').value.trim(),service:$('#fs').value,stage:+$('#fl').value,attention:false,note:$('#fnote').value.trim(),created:now,updated:now});
    e.target.reset();toast('File '+code+' added');
-  }catch(err){toast(err&&err.code==='permission-denied'?'This account is not allowed to add files':'Could not save. Try again.')}
+  }catch(err){toast(err&&err.code==='quota_exceeded'?'Storage is full — delete old files first':'Could not save. Try again.')}
   finally{b.disabled=false}
  });
  $('#q').addEventListener('input',e=>{filter=e.target.value.toLowerCase();render()});
- const timer=setTimeout(()=>{if(!rows.length&&$('#list'))$('#list').innerHTML='<p class="empty">Files can\'t be reached yet — check your connection.</p>'},10000);
- unsub=col.orderBy('updated','desc').onSnapshot(s=>{clearTimeout(timer);rows=s.docs.map(d=>d.data());render()},err=>{clearTimeout(timer);if($('#list'))$('#list').innerHTML=err&&err.code==='permission-denied'?'<p class="empty">This account is not on the staff list. Ask the owner to add your email in the Firestore rules.</p>':'<p class="empty">The file list stopped updating. Reload the page to reconnect.</p>'});
- $('#list').addEventListener('click',async e=>{
+ const timer=setTimeout(()=>{if(!rows.length)$('#list').innerHTML='<p class="empty">Files can\'t be reached yet — check your connection.</p>'},10000);
+ col.orderBy('updated','desc').onSnapshot(s=>{clearTimeout(timer);rows=s.docs.map(d=>d.data());render()},()=>{clearTimeout(timer);$('#list').innerHTML='<p class="empty">The file list stopped updating. Reload the page to reconnect.</p>'});
+ const list=$('#list');
+ list.addEventListener('click',async e=>{
   const btn=e.target.closest('button');if(!btn)return;
-  const code=btn.closest('.row').dataset.code,ref=col.doc(code),r=rows.find(x=>x.code===code);if(!r)return;
+  const code=btn.closest('.row').dataset.code,ref=col.doc(code),r=rows.find(x=>x.code===code);
   try{
    if(btn.dataset.lv!=null){const v=+btn.dataset.lv;if(v===r.stage)return;await ref.update({stage:v,updated:Date.now()});toast(code+': '+STAGES[v][0])}
    else if(btn.dataset.a==='att'){await ref.update({attention:!r.attention,updated:Date.now()})}
    else if(btn.dataset.a==='note'){const v=btn.parentNode.querySelector('input').value.trim();await ref.update({note:v,updated:Date.now()});toast('Note saved')}
-   else if(btn.dataset.a==='copy'){await navigator.clipboard.writeText(`Hello ${r.name}, thank you for choosing FlyMax. Your tracking ID is ${code}. Track your ${r.service} file here: ${location.origin}${location.pathname}#track`);toast('Message copied')}
+   else if(btn.dataset.a==='copy'){await navigator.clipboard.writeText(`Hello ${r.name}, thank you for choosing FlyMax. Your tracking ID is ${code}. You can follow your ${r.service} file on our website under "Track your document".`);toast('Message copied')}
    else if(btn.dataset.a==='del'){if(btn.dataset.sure){await ref.delete();toast('File deleted')}else{btn.dataset.sure=1;btn.textContent='Tap again to delete';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.sure;btn.textContent='Delete'}},3500)}}
   }catch(err){toast('Could not update. Try again.')}
  });
