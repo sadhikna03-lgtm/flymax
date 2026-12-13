@@ -6,7 +6,7 @@ service cloud.firestore {
     // To add staff later: ['sadhikna03@gmail.com', 'staff1@gmail.com']
     function isStaff() {
       return request.auth != null
-        && request.auth.token.email in ['sadhikna03@gmail.com'];
+        && request.auth.token.email in ['sadhikna03@gmail.com', 'flymaxservicesinfo@gmail.com'];
     }
 
     match /files/{code} {
