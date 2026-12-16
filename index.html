@@ -11,7 +11,9 @@
 <meta property="og:description" content="Visas, attestation, translation, PRO and travel services in Barwa City, Qatar.">
 <meta property="og:url" content="https://www.flymaxservices.com/">
 <meta property="og:image" content="https://www.flymaxservices.com/logo-mark.png">
-<link rel="icon" type="image/png" href="logo-mark.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -203,13 +205,26 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}
   <h1>Fly<b>Max</b></h1>
   <p class="lead">FlyMax provides solutions for all your travel and documentation needs — including visas, document clearance, attestation, translation and travel services. Our trusted team is here to assist you at every step, from the initial application to the final approval.</p>
   <div class="cta">
-   <a class="btn gold" data-wa="Hello FlyMax, I would like to request a solution." href="#contact"><svg><use href="#ic-wa"/></svg>Request for solutions</a>
-   <a class="btn ghost" href="#track">Track your document</a>
+   <a class="btn gold" data-wa="Hello FlyMax, I would like to book a free consultation." href="#contact">Book Free Consultation<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+   <a class="btn ghost" href="#services">Explore Our Services<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
  </div>
  <div class="dots" aria-hidden="true"><span><i></i>Your paperwork, done right</span><span><i></i>Your family, flying happy</span><span><i></i>Your goals, within reach</span></div>
 </section>
 
+<style>
+.quick{background:var(--navy);color:#fff;padding:clamp(28px,4vw,44px) max(5vw,16px);border-top:1px solid rgba(230,181,74,.35)}
+.quick .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 40px;align-items:center}
+.quick h2{font-size:clamp(24px,3vw,32px);margin:0 0 4px}.quick p{margin:0;color:#c6cfe4}
+.quick .tform input{background:#fff;color:#0b1733;border-color:transparent}
+@media(max-width:800px){.quick .wrap{grid-template-columns:1fr}}
+</style>
+<section class="quick" id="quick-track" aria-label="Track your document">
+ <div class="wrap">
+  <div><h2>Track your document</h2><p>Enter the tracking ID from your FlyMax receipt or WhatsApp message to see its status.</p></div>
+  <form class="tform" id="hform"><input id="hcode" placeholder="e.g. FM-7K2Q9X" autocomplete="off" aria-label="Tracking ID" required><button class="btn gold" type="submit">Check status</button></form>
+ </div>
+</section>
 <style>
 .svc{background:var(--soft)}
 .svc .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
@@ -512,7 +527,7 @@ const SERVICES=[
 const SLUGS=['certificate-attestation-qatar','legal-translation-qatar','dataflow-services-qatar','norka-welfare-qatar','labour-chamber-mofa-attestation-qatar','certificate-equivalency-qatar','notary-apostille-embassy-attestation-qatar','dhp-evaluation-licensing-qatar','upda-registration-qatar','visa-services-qatar','prometric-exam-booking-qatar','pan-card-services-qatar','air-ticketing-qatar','holiday-packages-qatar','hotel-booking-qatar','travel-insurance-qatar','personal-websites-qatar','company-formation-qatar','business-consultancy-qatar','classification-certificate-qatar','bank-wps-consultation-qatar','corporate-legal-translation-qatar','corporate-visa-services-qatar','typing-hukoomi-services-qatar','sponsor-arrangement-qatar','import-export-licence-qatar','tax-audit-assistance-qatar','sales-promotion-licence-qatar','pro-services-qatar','price-list-registration-qatar','company-websites-qatar','mobile-desktop-apps-qatar'];
 const art=(i,v)=>`<svg viewBox="0 ${v?25:14} 200 ${v?125:200}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${ART[SERVICES[i][2]]}</svg>`;
 const IMG={"air-ticketing-qatar": "air-ticketing", "holiday-packages-qatar": "holiday-packages", "hotel-booking-qatar": "hotel-booking", "travel-insurance-qatar": "travel-insurance", "sales-promotion-licence-qatar": "sales-promotion-licence", "typing-hukoomi-services-qatar": "typing-hukoomi-services", "sponsor-arrangement-qatar": "sponsor-arrangement", "import-export-licence-qatar": "import-export-licence", "tax-audit-assistance-qatar": "tax-audit-assistance", "certificate-attestation-qatar": "certificate-attestation", "legal-translation-qatar": "legal-translation", "corporate-legal-translation-qatar": "corporate-legal-translation", "dataflow-services-qatar": "dataflow-services", "norka-welfare-qatar": "norka-welfare", "labour-chamber-mofa-attestation-qatar": "labour-chamber-mofa-attestation", "certificate-equivalency-qatar": "certificate-equivalency", "dhp-evaluation-licensing-qatar": "dhp-evaluation-licensing", "notary-apostille-embassy-attestation-qatar": "notary-apostille-embassy-attestation", "upda-registration-qatar": "upda-registration", "visa-services-qatar": "visa-services", "corporate-visa-services-qatar": "corporate-visa-services", "prometric-exam-booking-qatar": "prometric-exam-booking", "pan-card-services-qatar": "pan-card-services", "company-formation-qatar": "company-formation", "business-consultancy-qatar": "business-consultancy", "classification-certificate-qatar": "classification-certificate", "bank-wps-consultation-qatar": "bank-wps-consultation", "personal-websites-qatar": "website-creation", "company-websites-qatar": "website-creation", "mobile-desktop-apps-qatar": "app-creation", "price-list-registration-qatar": "price-list-registration", "pro-services-qatar": "pro-services"};
-const pic=i=>IMG[SLUGS[i]]?`<img src="img/${IMG[SLUGS[i]]}.jpg" alt="${SERVICES[i][0]}" loading="lazy" width="1280" height="720">`:`<svg viewBox="0 22 200 112.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${ART[SERVICES[i][2]]}</svg>`;
+const pic=(i,first)=>IMG[SLUGS[i]]?`<img src="img/sm/${IMG[SLUGS[i]]}.webp" srcset="img/sm/${IMG[SLUGS[i]]}.webp 800w, img/${IMG[SLUGS[i]]}.webp 1280w" sizes="(max-width:760px) 92vw, (max-width:1240px) 45vw, 560px" alt="${SERVICES[i][0]}" ${first?'fetchpriority="high"':'loading="lazy"'} decoding="async" width="1280" height="720">`:`<svg viewBox="0 22 200 112.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${ART[SERVICES[i][2]]}</svg>`;
 const wa=m=>'https://wa.me/'+SHOP.wa+'?text='+encodeURIComponent(m);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -532,10 +547,12 @@ const card=(i)=>{const s=SERVICES[i];return `<article class="scard">${pic(i)}<di
 $('#all').innerHTML=Object.entries(GROUPS).map(([g,t])=>{const ids=SERVICES.map((s,i)=>s[3]===g?i:-1).filter(i=>i>=0);return `<section class="grp" id="all-${g}"><h2>${t}</h2><div class="allgrid">${ids.map(card).join('')}</div></section>`}).join('');
 document.querySelectorAll('.carousel[data-g]').forEach((box,k)=>{
  const ids=SERVICES.map((s,i)=>s[3]===box.dataset.g?i:-1).filter(i=>i>=0),n=ids.length,car=box.querySelector('.car'),cnt=box.querySelector('.count');
- car.innerHTML=ids.map((i,j)=>`<figure><div class="media">${pic(i)}</div><figcaption><a href="${SLUGS[i]}.html">${SERVICES[i][0]}</a><small>${j+1} of ${n}</small></figcaption></figure>`).join('');
+ car.innerHTML=ids.map((i,j)=>`<figure><div class="media">${pic(i,j===0)}</div><figcaption><a href="${SLUGS[i]}.html">${SERVICES[i][0]}</a><small>${j+1} of ${n}</small></figcaption></figure>`).join('');
  const idx=()=>Math.round(car.scrollLeft/car.clientWidth);
  const go=i=>{i=(i+n)%n;car.scrollTo({left:i*car.clientWidth,behavior:reduce?'auto':'smooth'})};
- const show=()=>cnt.textContent=(idx()+1)+' / '+n;show();
+ const warm=k=>{for(let d=0;d<3;d++){const im=car.children[(k+d)%n]?.querySelector('img');if(im&&im.loading==='lazy')im.loading='eager'}};
+ const show=()=>{cnt.textContent=(idx()+1)+' / '+n;warm(idx())};show();
+ addEventListener('load',()=>warm(0),{once:true});
  box.querySelector('.prev').onclick=()=>go(idx()-1);box.querySelector('.next').onclick=()=>go(idx()+1);
  car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}});
  car.addEventListener('scroll',show,{passive:true});
@@ -585,6 +602,7 @@ const when=ms=>ms?new Date(ms).toLocaleString(undefined,{dateStyle:'medium',time
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const gen=()=>'FM-'+Array.from(crypto.getRandomValues(new Uint32Array(6)),n=>ABC[n%ABC.length]).join('');
 
+$('#hform').addEventListener('submit',e=>{e.preventDefault();$('#tcode').value=$('#hcode').value;location.hash='track';setTimeout(()=>$('#tform').requestSubmit(),80)});
 $('#tform').addEventListener('submit',async e=>{
  e.preventDefault();const out=$('#tout'),code=norm($('#tcode').value);
  if(!/^[A-Z0-9-]{3,30}$/.test(code)){out.innerHTML='<div class="msg">Please enter the tracking ID exactly as it appears on your receipt, for example FM-7K2Q9X.</div>';return}
